@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>User Management</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+<h1>User Management</h1>
+
+
+<div class="form-box">
+
+
+<input 
+type="text"
+id="username"
+placeholder="Username">
+
+
+<input
+type="password"
+id="password"
+placeholder="Password">
+
+
+<select id="role">
+
+<option value="Admin">Admin</option>
+
+<option value="Reception">Reception</option>
+
+<option value="Doctor">Doctor</option>
+
+<option value="Billing">Billing</option>
+
+</select>
+
+
+<button onclick="addUser()">
+
+Add User
+
+</button>
+
+
+</div>
+
+
+<hr>
+
+
+<h2>System Users</h2>
+
+
+<div id="userList"></div>
+
+
+</div>
+
+
+<script src="user-management.js"></script>
+
+
+</body>
+
+</html>

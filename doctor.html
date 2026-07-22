@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Dashboard | DTHMS</title>
+
+<link rel="stylesheet" href="css/doctor.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<script>
+
+window.addEventListener("pageshow", function(){
+
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if(!user){
+
+        window.location.replace("index.html");
+
+        return;
+
+    }
+
+    if(user.role !== "Doctor"){
+
+        alert("Access Denied");
+
+        window.location.replace("index.html");
+
+        return;
+
+    }
+
+});
+
+history.pushState(null,null,location.href);
+
+window.onpopstate = function(){
+
+    history.go(1);
+
+};
+
+</script>
+
+
+<div class="sidebar">
+
+<img src="assets/logo.jpg" class="logo">
+
+<div>
+
+<h1>DARUL TAUHID HOSPITAL KANO</h1>
+
+<p>Orthopedic Hospital Management System</p>
+
+<h2>Doctor Dashboard</h2>
+
+</div>
+
+<button class="logout-btn" onclick="logout()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</button>
+
+<div class="container">
+
+<h2><i class="fa-solid fa-user-doctor"></i> Patient Consultation</h2>
+
+<hr>
+
+<h3>Patients Waiting for Consultation</h3>
+
+<div id="waitingPatients">
+
+<p>No patients waiting.</p>
+
+</div>
+
+<hr>
+
+<h3>Search Patient</h3>
+
+<input
+type="text"
+id="doctorSearchID"
+placeholder="Enter Patient ID">
+
+<button onclick="searchDoctorPatient()">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search Patient
+
+</button>
+
+<hr>
+
+<div id="doctorPatientInfo">
+
+<p>No patient selected.</p>
+
+</div>
+
+<hr>
+
+<h3>Patient Medical History</h3>
+
+<div id="medicalHistory">
+
+<p>No history available.</p>
+
+</div>
+
+<hr>
+
+<h3>Consultation</h3>
+
+<label>Diagnosis</label>
+
+<textarea
+id="diagnosis"
+rows="4"
+placeholder="Diagnosis"></textarea>
+
+<label>Treatment</label>
+
+<textarea
+id="treatment"
+rows="4"
+placeholder="Treatment"></textarea>
+
+<label>Prescription</label>
+
+<textarea
+id="prescription"
+rows="4"
+placeholder="Prescription"></textarea>
+
+<label>Doctor Notes</label>
+
+<textarea
+id="doctorNotes"
+rows="4"
+placeholder="Doctor Notes"></textarea>
+
+<hr>
+
+<h3>Laboratory Requests</h3>
+
+<label><input type="checkbox" id="fbc"> Full Blood Count (FBC)</label><br>
+<label><input type="checkbox" id="esr"> ESR</label><br>
+<label><input type="checkbox" id="crp"> CRP</label><br>
+<label><input type="checkbox" id="bloodSugar"> Blood Sugar</label><br>
+<label><input type="checkbox" id="urea"> Urea & Electrolytes</label><br>
+<label><input type="checkbox" id="bloodGroup"> Blood Group</label><br>
+<label><input type="checkbox" id="urinalysis"> Urinalysis</label><br>
+<label><input type="checkbox" id="otherLab"> Other Laboratory Test</label>
+
+<hr>
+
+<h3>Imaging Requests</h3>
+
+<label><input type="checkbox" id="xray"> X-Ray</label><br>
+<label><input type="checkbox" id="ctScan"> CT Scan</label><br>
+<label><input type="checkbox" id="mri"> MRI</label><br>
+<label><input type="checkbox" id="ultrasound"> Ultrasound</label><br>
+<label><input type="checkbox" id="boneScan"> Bone Scan</label>
+
+<hr>
+
+<h3>Orthopedic Procedures</h3>
+
+<label><input type="checkbox" id="popApplication"> POP Cast Application</label><br>
+<label><input type="checkbox" id="popRemoval"> POP Cast Removal</label><br>
+<label><input type="checkbox" id="dressing"> Wound Dressing</label><br>
+<label><input type="checkbox" id="suturing"> Suturing</label><br>
+<label><input type="checkbox" id="jointAspiration"> Joint Aspiration</label><br>
+<label><input type="checkbox" id="jointInjection"> Joint Injection</label><br>
+<label><input type="checkbox" id="fractureReduction"> Fracture Reduction</label><br>
+<label><input type="checkbox" id="traction"> Traction</label>
+
+<hr>
+
+<h3>Physiotherapy & Rehabilitation</h3>
+
+<label><input type="checkbox" id="physiotherapy"> Physiotherapy</label><br>
+<label><input type="checkbox" id="walkingTraining"> Walking Training</label><br>
+<label><input type="checkbox" id="crutches"> Crutches</label><br>
+<label><input type="checkbox" id="wheelchair"> Wheelchair</label><br>
+<label><input type="checkbox" id="brace"> Orthopedic Brace</label>
+
+<hr>
+
+<h3>Surgery</h3>
+
+<label><input type="checkbox" id="theatreBooking"> Theatre Booking</label><br>
+<label><input type="checkbox" id="emergencySurgery"> Emergency Surgery</label><br>
+<label><input type="checkbox" id="electiveSurgery"> Elective Surgery</label><br>
+<label><input type="checkbox" id="preOp"> Pre-operative Assessment</label>
+
+<hr>
+
+<h3>Admission</h3>
+
+<label><input type="checkbox" id="admission"> Admit Patient</label><br>
+<label><input type="checkbox" id="emergencyAdmission"> Emergency Admission</label><br>
+<label><input type="checkbox" id="icuReferral"> ICU Referral</label>
+
+<hr>
+
+<h3>Referral</h3>
+
+<label><input type="checkbox" id="specialistReferral"> Refer to Another Specialist</label><br>
+<label><input type="checkbox" id="hospitalReferral"> Refer to Another Hospital</label>
+
+<hr>
+
+<h3>Follow-up Appointment</h3>
+
+<label>
+
+<input type="checkbox" id="followUp">
+
+Schedule Follow-up
+
+</label>
+
+<br><br>
+
+<label>Appointment Date</label>
+
+<input
+type="date"
+id="followUpDate">
+
+<br><br>
+
+<label>Reason</label>
+
+<input
+type="text"
+id="followUpReason"
+placeholder="Follow-up reason">
+
+<br><br>
+
+<button onclick="saveConsultation()">
+
+💾 Save Consultation
+
+</button>
+
+<button onclick="printInvestigationRequest()">
+
+🖨 Print Investigation Request
+
+</button>
+
+</div>
+
+<script src="js/logout.js"></script>
+<script src="js/doctor.js"></script>
+
+</body>
+</html>

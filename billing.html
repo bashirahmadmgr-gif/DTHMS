@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Billing Dashboard</title>
+
+<link rel="stylesheet"
+href="css/billing.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<script>
+
+window.addEventListener("pageshow", function(){
+
+    let user =
+    JSON.parse(localStorage.getItem("currentUser"));
+
+    if(!user){
+
+        window.location.replace("index.html");
+
+    }
+
+});
+
+</script>
+
+<script>
+
+history.pushState(null,null,location.href);
+
+window.onpopstate = function(){
+
+    history.go(1);
+
+};
+
+</script>
+
+<div class="header">
+
+<img src="assets/logo.jpg" class="logo">
+
+<div>
+
+<h1>DARUL TAUHID HOSPITAL KANO</h1>
+
+<p>Orthopedic Hospital Management System</p>
+
+<h2>Billing Department</h2>
+
+</div>
+
+<button class="logout-btn" onclick="logout()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+Patient Billing
+
+</h2>
+
+<hr>
+
+<h3>Search Patient</h3>
+
+<input
+type="text"
+id="searchPatientID"
+placeholder="Enter Patient ID">
+
+<button
+onclick="searchPatient()">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search Patient
+
+</button>
+
+<hr>
+
+<div id="patientInfo">
+
+<p>No patient selected.</p>
+
+</div>
+
+<hr>
+
+<h3>
+
+Doctor Requested Services
+
+</h3>
+
+<div id="requestedServices">
+
+<p>No services requested.</p>
+
+</div>
+
+<hr>
+
+<h3>Payment Details</h3>
+
+<label>Service</label>
+
+<select id="service">
+
+<option value="">Select Service</option>
+
+<option>Consultation</option>
+
+<option>Laboratory</option>
+
+<option>Imaging / Radiology</option>
+
+<option>Orthopedic Procedure</option>
+
+<option>Physiotherapy</option>
+
+<option>Surgery</option>
+
+<option>Admission</option>
+
+<option>Referral</option>
+
+<option>Other Charges</option>
+
+</select>
+
+<br><br>
+
+<label>Amount (₦)</label>
+
+<input
+type="number"
+id="amount"
+placeholder="Enter Amount">
+
+<br><br>
+
+<label>Payment Method</label>
+
+<select id="paymentMethod">
+
+<option>Cash</option>
+
+<option>POS</option>
+
+<option>Bank Transfer</option>
+
+<option>Insurance</option>
+
+</select>
+
+<br><br>
+
+<button onclick="makePayment()">
+
+💰 Receive Payment
+
+</button>
+
+<hr>
+
+<div
+id="receiptArea"
+style="display:none;">
+
+</div>
+
+</div>
+
+<script src="js/logout.js"></script>
+<script src="js/billing.js"></script>
+
+</body>
+
+</html>

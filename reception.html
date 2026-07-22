@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DTHMS Reception</title>
+
+<link rel="stylesheet" href="css/reception.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<script>
+
+window.addEventListener("pageshow", function(){
+
+    let user =
+    JSON.parse(localStorage.getItem("currentUser"));
+
+    if(!user){
+
+        window.location.replace("index.html");
+
+    }
+
+});
+
+</script>
+
+<script>
+
+history.pushState(null,null,location.href);
+
+window.onpopstate = function(){
+
+    history.go(1);
+
+};
+
+</script>
+
+<div class="sidebar">
+
+<div class="logo-section">
+
+<img src="assets/logo.jpg" class="logo">
+
+<h2>DTHMS</h2>
+
+<p>Reception</p>
+
+</div>
+
+<ul>
+
+<li><i class="fa-solid fa-house"></i> Dashboard</li>
+
+<li><i class="fa-solid fa-user-plus"></i> New Patient</li>
+
+<li><i class="fa-solid fa-users"></i> Patient Records</li>
+
+<li><i class="fa-solid fa-magnifying-glass"></i> Search Patient</li>
+
+<li><i class="fa-solid fa-print"></i> Print Card</li>
+
+<li onclick="logout()" style="cursor:pointer;">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1>Reception Dashboard</h1>
+
+<p>DARUL TAUHID HOSPITAL KANO</p>
+
+</div>
+
+<button id="newPatientBtn" onclick="openModal()">
+
+<i class="fa-solid fa-user-plus"></i>
+
+New Patient
+
+</button>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+
+<h2 id="totalPatients">0</h2>
+
+<p>Total Patients</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 id="todayPatients">0</h2>
+
+<p>Today's Registrations</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 id="waitingBilling">0</h2>
+
+<p>Waiting For Billing</p>
+
+</div>
+
+</div>
+
+<div class="search">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Patient by ID, Name or Phone">
+
+</div>
+
+<hr>
+
+<h2>Appointment Verification</h2>
+
+<div class="appointment-box">
+
+    <input
+    type="text"
+    id="appointmentPatientID"
+    placeholder="Enter Patient ID">
+
+    <button onclick="checkAppointment()">
+        Check Appointment
+    </button>
+
+</div>
+
+<br>
+
+<div id="appointmentResult"></div>
+
+<hr>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Gender</th>
+
+<th>Phone</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="patientTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- Registration Modal -->
+
+<div id="patientModal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h2>Register New Patient</h2>
+
+<form id="patientForm">
+
+<input type="text" id="patientID" placeholder="Patient ID" readonly>
+
+<input type="text" id="fullName" placeholder="Full Name" required>
+
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input type="date" id="dob">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<input type="text" id="address" placeholder="Address">
+
+<input type="text" id="occupation" placeholder="Occupation">
+
+<input type="text" id="nextKin" placeholder="Next of Kin">
+
+<input type="text" id="nextKinPhone" placeholder="Next of Kin Phone">
+
+<input type="text" id="chiefComplaint" placeholder="Chief Complaint">
+
+<button type="button" onclick="savePatient()">
+
+Save Patient
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Patient Profile Modal -->
+
+<div id="profileModal" class="modal">
+
+<div class="modal-content profile">
+
+<span class="close" onclick="closeProfile()">&times;</span>
+
+<h2>Patient Profile</h2>
+
+<div id="profileDetails">
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/logout.js"></script>
+<script src="js/reception.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medical History</title>
+
+<link rel="stylesheet" href="css/medical-history.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+<script>
+
+let user =
+JSON.parse(localStorage.getItem("currentUser"));
+
+if(!user){
+
+    window.location.href="index.html";
+
+}
+
+</script>
+
+
+<div class="header">
+
+<img src="assets/logo.jpg" class="logo">
+
+<div>
+
+<h1>DARUL TAUHID HOSPITAL KANO</h1>
+
+<p>Patient Medical History</p>
+
+</div>
+
+</div>
+
+
+
+<div class="container">
+
+
+<h2>
+
+<i class="fa-solid fa-file-medical"></i>
+
+Search Patient History
+
+</h2>
+
+
+<hr>
+
+
+<input
+
+type="text"
+
+id="historyPatientID"
+
+placeholder="Enter Patient ID">
+
+
+<button onclick="searchHistory()">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+
+
+<hr>
+
+
+
+<div id="patientInfo">
+
+<p>No patient selected.</p>
+
+</div>
+
+
+
+<hr>
+
+
+<h3>Medical History Records</h3>
+
+
+<div id="historyRecords">
+
+<p>No history available.</p>
+
+</div>
+
+
+
+</div>
+
+
+
+<script src="js/medical-history.js"></script>
+
+
+</body>
+
+</html>

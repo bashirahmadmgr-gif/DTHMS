@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DTHMS - Administrator</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- MENU BUTTON -->
+
+<button class="menu-btn" onclick="toggleSidebar()">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+
+<div class="logo-section">
+
+<img src="assets/logo.jpg" class="logo">
+
+<h2>DTHMS</h2>
+
+<p>Administrator</p>
+
+</div>
+
+
+
+<ul>
+
+
+<li>
+
+<a href="dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="reception.html">
+
+<i class="fa-solid fa-user-plus"></i>
+
+Reception
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="billing.html">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+Billing
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="doctor.html">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctor
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="medical-history.html">
+
+<i class="fa-solid fa-file-medical"></i>
+
+Medical History
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="reports.html">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Reports
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="user-management.html">
+
+<i class="fa-solid fa-users"></i>
+
+User Management
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="change-password.html">
+
+<i class="fa-solid fa-key"></i>
+
+Change Password
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="#" onclick="logout()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+
+<div class="topbar">
+
+
+<div>
+
+<h1>
+DARUL TAUHID HOSPITAL KANO
+</h1>
+
+
+<p>
+Orthopedic Hospital Management System
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card" onclick="window.location.href='reception.html'">
+
+<i class="fa-solid fa-user-plus"></i>
+
+<h2>Reception</h2>
+
+<p>Register & Search Patients</p>
+
+</div>
+
+
+
+
+<div class="card" onclick="window.location.href='billing.html'">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+<h2>Billing</h2>
+
+<p>Hospital Payments</p>
+
+</div>
+
+
+
+
+<div class="card" onclick="window.location.href='doctor.html'">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+<h2>Doctor</h2>
+
+<p>Consultation Dashboard</p>
+
+</div>
+
+
+
+
+<div class="card" onclick="window.location.href='reports.html'">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h2>Reports</h2>
+
+<p>Hospital Statistics</p>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+<script src="js/logout.js"></script>
+
+
+<script>
+
+function toggleSidebar(){
+
+document.querySelector(".sidebar")
+.classList.toggle("active");
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>

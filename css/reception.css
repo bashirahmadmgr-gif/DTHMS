@@ -1,0 +1,232 @@
+body{
+
+font-family:Arial,sans-serif;
+
+background:#f4f6f9;
+
+padding:20px;
+
+}
+
+.container{
+
+max-width:1000px;
+
+margin:auto;
+
+background:white;
+
+padding:20px;
+
+border-radius:10px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+}
+
+h1,h2,h3{
+
+color:#18A7A1;
+
+margin-bottom:15px;
+
+}
+
+form{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:15px;
+
+}
+
+input,select{
+
+padding:12px;
+
+border:1px solid #ccc;
+
+border-radius:6px;
+
+}
+
+button{
+
+padding:12px;
+
+background:#18A7A1;
+
+color:white;
+
+border:none;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#13837d;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+table th,table td{
+
+border:1px solid #ddd;
+
+padding:10px;
+
+text-align:left;
+
+}
+
+table th{
+
+background:#18A7A1;
+
+color:white;
+
+}
+
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+}
+
+.modal-content{
+background:white;
+width:80%;
+max-width:700px;
+margin:40px auto;
+padding:20px;
+border-radius:10px;
+max-height:90vh;
+overflow:auto;
+}
+
+.close{
+float:right;
+font-size:30px;
+cursor:pointer;
+}
+
+.profile{
+
+max-width:600px;
+
+}
+
+.profile p{
+
+padding:8px;
+
+border-bottom:1px solid #eee;
+
+}
+
+.profile strong{
+
+color:#18A7A1;
+
+}
+
+/* ===========================
+   DTHMS SIDEBAR
+=========================== */
+
+body{
+    margin:0;
+    display:flex;
+    background:#f4f6f9;
+}
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    background:#0f766e;
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+    overflow-y:auto;
+}
+
+.logo-section{
+    text-align:center;
+    padding:20px;
+    border-bottom:1px solid rgba(255,255,255,.2);
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+.logo-section h2{
+    color:white;
+    margin:5px 0;
+}
+
+.logo-section p{
+    color:#ddd;
+    margin:0;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+    margin:20px 0;
+}
+
+.sidebar ul li{
+    padding:15px 20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.sidebar ul li:hover{
+    background:#14b8a6;
+}
+
+.sidebar ul li i{
+    width:25px;
+    margin-right:10px;
+}
+
+.main{
+    margin-left:240px;
+    width:calc(100% - 240px);
+    padding:20px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:15px 20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    margin-bottom:20px;
+}
